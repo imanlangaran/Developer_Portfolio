@@ -190,6 +190,7 @@ export const PROJECTS = [
     featured: true,
     category: "Full Stack",
     status: "completed",
+    lastCommitDate: "2026-05-18",
   },
   {
     id: 2,
@@ -202,6 +203,7 @@ export const PROJECTS = [
     featured: false,
     category: "Mobile App",
     status: "completed",
+    lastCommitDate: "2026-05-17",
   },
   {
     id: 3,
@@ -214,6 +216,7 @@ export const PROJECTS = [
     featured: true,
     category: "Backend",
     status: "in-development",
+    lastCommitDate: "2026-07-21",
   },
   {
     id: 4,
@@ -226,6 +229,7 @@ export const PROJECTS = [
     featured: false,
     category: "Telegram Bot",
     status: "completed",
+    lastCommitDate: "2026-05-17",
   }, {
     id: 5,
     title: "project title 5",
@@ -238,6 +242,7 @@ export const PROJECTS = [
     featured: false,
     category: "Frontend",
     status: "completed",
+    lastCommitDate: "2026-05-17",
   }, {
     id: 6,
     title: "project title 6",
@@ -249,6 +254,7 @@ export const PROJECTS = [
     featured: true,
     category: "Mobile App",
     status: "in-development",
+    lastCommitDate: "2026-05-18",
   }, {
     id: 7,
     title: "project title 7",
@@ -260,6 +266,7 @@ export const PROJECTS = [
     featured: false,
     category: "Embedded Systems",
     status: "completed",
+    lastCommitDate: "2026-05-23",
   }, {
     id: 8,
     title: "project title 8",
@@ -271,6 +278,7 @@ export const PROJECTS = [
     featured: false,
     category: "Mobile App",
     status: "completed",
+    lastCommitDate: "2026-05-18",
   },
   {
     id: 9,
@@ -296,7 +304,7 @@ export const PROJECTS = [
     featured: true,
     category: "CLI & Media Tool",
     status: "completed",
-    lastCommitDate: "2026-10-18",
+    lastCommitDate: "2026-10-25",
   }
 ]
 

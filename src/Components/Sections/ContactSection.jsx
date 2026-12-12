@@ -33,12 +33,15 @@ const ContactSection = () => {
   const [showSuccess, setShowSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccesseded, setIsSuccesseded] = useState(false);
+  const [copiedField, setCopiedField] = useState(null);
 
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
   const formRef = useRef(null);
   const titleRef = useRef(null);
   const siteNameRef = useRef(null);
+  const timeRef = useRef(null);
+  const copyTimerRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -181,15 +184,11 @@ const ContactSection = () => {
 
     setIsSubmitting(true);
 
-    setFormData({
-      ...formData,
-      time: new Date().toLocaleString(),
-    });
-
     try {
       // Populate hidden metadata fields right before submit (always fresh)
       siteNameRef.current.value = window.location.origin;
       titleRef.current.value = document.title;
+      timeRef.current.value = new Date().toLocaleString();
 
       await emailjs.sendForm(
         import.meta.env.VITE_APP_EMAILJS_SERVIECE_ID,
@@ -213,11 +212,19 @@ const ContactSection = () => {
     setTimeout(() => setShowSuccess(false), 5000);
   };
 
-  const handleClick = (copyText, successMessage) => {
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopy = (field, copyText) => {
     navigator.clipboard
       .writeText(copyText)
       .then(() => {
-        alert(t(successMessage));
+        setCopiedField(field);
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = setTimeout(() => setCopiedField(null), 2000);
       })
       .catch((err) => {
         console.error("Failed to copy: ", err);
@@ -391,7 +398,7 @@ const ContactSection = () => {
                       ref={titleRef}
                     />
                     {/* <input type="hidden" name="siteName" value="developer portfolio github" /> */}
-                    <input type="hidden" name="time" value={formData.time} />
+                    <input type="hidden" name="time" ref={timeRef} />
 
                     <motion.button
                       disabled={isSubmitting}
@@ -488,7 +495,7 @@ const ContactSection = () => {
                     <motion.div
                       variants={itemVariants}
                       whileHover={{ x: 4 }}
-                      className={`flex items-center space-x-4 rounded-xl ${
+                      className={`flex items-center gap-4 p-2 rounded-xl ${
                         isDarkMode
                           ? "bg-gray-800/30 hover:bg-gray-800/50"
                           : "bg-gray-50/50 hover:bg-gray-100/50"
@@ -521,70 +528,100 @@ const ContactSection = () => {
                     <motion.div
                       variants={itemVariants}
                       whileHover={{ x: 4 }}
-                      className={`flex items-center space-x-4 rounded-xl ${
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          handleCopy("email", "imanlangaran@gmail.com");
+                        }
+                      }}
+                      className={`flex items-center justify-between gap-4 p-2 rounded-xl cursor-pointer ${
                         isDarkMode
                           ? "bg-gray-800/30 hover:bg-gray-800/50"
                           : "bg-gray-50/50 hover:bg-gray-100/50"
                       } transition-all duration-300`}
                       onClick={() =>
-                        handleClick("imanlangaran@gmail.com", "Copied")
+                        handleCopy("email", "imanlangaran@gmail.com")
                       }
                     >
-                      <div
-                        className={`p-3 rounded-lg ${
-                          isDarkMode ? "bg-gray-700" : "bg-white"
-                        }`}
-                      >
-                        <Mail size={20} className="text-blue-500" />
-                      </div>
-                      <div>
+                      <div className="flex items-center gap-4">
                         <div
-                          className={`text-sm ${
-                            isDarkMode ? "text-gray-500" : "text-gray-600"
+                          className={`p-3 rounded-lg ${
+                            isDarkMode ? "bg-gray-700" : "bg-white"
                           }`}
                         >
-                          {t("Email")}
+                          <Mail size={20} className="text-blue-500" />
                         </div>
-                        <div
-                          className="font-medium"
-                          style={{ direction: "ltr" }}
-                        >
-                          {t("imanlangaran@gmail.com")}
+                        <div>
+                          <div
+                            className={`text-sm ${
+                              isDarkMode ? "text-gray-500" : "text-gray-600"
+                            }`}
+                          >
+                            {t("Email")}
+                          </div>
+                          <div
+                            className="font-medium"
+                            style={{ direction: "ltr" }}
+                          >
+                            {t("imanlangaran@gmail.com")}
+                          </div>
                         </div>
                       </div>
+                      {copiedField === "email" && (
+                        <span className="text-xs font-medium text-blue-500 px-2">
+                          {t("Copied")}
+                        </span>
+                      )}
                     </motion.div>
                     <motion.div
                       variants={itemVariants}
                       whileHover={{ x: 4 }}
-                      className={`flex items-center space-x-4 rounded-xl ${
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          handleCopy("phone", t("my phone"));
+                        }
+                      }}
+                      className={`flex items-center justify-between gap-4 p-2 rounded-xl cursor-pointer ${
                         isDarkMode
                           ? "bg-gray-800/30 hover:bg-gray-800/50"
                           : "bg-gray-50/50 hover:bg-gray-100/50"
                       } transition-all duration-300`}
-                      onClick={() => handleClick(t("my phone"), "Copied")}
+                      onClick={() => handleCopy("phone", t("my phone"))}
                     >
-                      <div
-                        className={`p-3 rounded-lg ${
-                          isDarkMode ? "bg-gray-700" : "bg-white"
-                        }`}
-                      >
-                        <Phone size={20} className="text-blue-500" />
-                      </div>
-                      <div>
+                      <div className="flex items-center gap-4">
                         <div
-                          className={`text-sm ${
-                            isDarkMode ? "text-gray-500" : "text-gray-600"
+                          className={`p-3 rounded-lg ${
+                            isDarkMode ? "bg-gray-700" : "bg-white"
                           }`}
                         >
-                          {t("Phone")}
+                          <Phone size={20} className="text-blue-500" />
                         </div>
-                        <div
-                          className="font-medium"
-                          style={{ direction: "ltr" }}
-                        >
-                          {t("my phone")}
+                        <div>
+                          <div
+                            className={`text-sm ${
+                              isDarkMode ? "text-gray-500" : "text-gray-600"
+                            }`}
+                          >
+                            {t("Phone")}
+                          </div>
+                          <div
+                            className="font-medium"
+                            style={{ direction: "ltr" }}
+                          >
+                            {t("my phone")}
+                          </div>
                         </div>
                       </div>
+                      {copiedField === "phone" && (
+                        <span className="text-xs font-medium text-blue-500 px-2">
+                          {t("Copied")}
+                        </span>
+                      )}
                     </motion.div>
                   </div>
                 </motion.div>
@@ -603,7 +640,7 @@ const ContactSection = () => {
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.05, y: -2 }}
                         whileTap={{ scale: 0.95 }}
-                        className={`flex items-center space-x-3 p-4 rounded-xl border transition-all duration-300 ${
+                        className={`flex items-center gap-3 p-4 rounded-xl border transition-all duration-300 ${
                           isDarkMode
                             ? "bg-gray-800/50 border-gray-700 hover:border-gray-600"
                             : "bg-white/80 border-gray-200 hover:border-gray-300"
@@ -627,7 +664,7 @@ const ContactSection = () => {
                       : "bg-green-50 border-green-200"
                   }`}
                 >
-                  <div className="flex items-center space-x-3 mb-2">
+                  <div className="flex items-center gap-3 mb-2">
                     <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
                     <span className="font-medium text-green-500">
                       {t("Available for work")}

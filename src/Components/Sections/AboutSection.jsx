@@ -178,7 +178,7 @@ const AboutSection = () => {
                         key={passion.title}
                         variants={itemVariants}
                         whileHover={{ x: 4 }}
-                        className={`flex items-center space-x-4 p-4 rounded-xl ${
+                        className={`flex items-center gap-4 p-4 rounded-xl ${
                           isDarkMode
                             ? "bg-gray-800/30 hover:bg-gray-800/50"
                             : "bg-gray-50/50 hover:bg-gray-100/50"
@@ -240,12 +240,12 @@ const AboutSection = () => {
                 variants={timelineVariants}
                 className="relative"
               >
-                <h3 className="text-2xl font-medium mb-8 text-center lg:text-left">
+                <h3 className="text-2xl font-medium mb-8 text-center lg:text-start">
                   {t("My Developer Journey")}
                 </h3>
 
                 <div
-                  className={`absolute left-8 top-16 bottom-0 w-px ${
+                  className={`absolute start-8 top-16 bottom-0 w-px ${
                     isDarkMode ? "bg-gray-700" : "bg-gray-300"
                   }`}
                 />
@@ -256,7 +256,7 @@ const AboutSection = () => {
                       key={i}
                       variants={stepVariants}
                       whileHover={{ x: 4 }}
-                      className="relative flex items-start space-x-6 group"
+                      className="relative flex items-start gap-6 group"
                     >
                       {/* timeline dot */}
                       <div

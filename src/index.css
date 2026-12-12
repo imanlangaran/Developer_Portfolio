@@ -22,8 +22,12 @@
 
 @layer base {
   body {
-    background-color: #000;
+    background-color: #f9fafb;
     overflow-x: hidden;
+  }
+
+  :root.dark body {
+    background-color: #030712;
   }
 }
 
