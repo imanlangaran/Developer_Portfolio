@@ -12,11 +12,30 @@ import {
   resolveProjectDate,
   useProjectDates,
 } from "../../hooks/useProjectDates";
-import ProjectCard from "../ProjectCard";
+import { PortfolioGrid } from "../PortfolioGrid";
 import { useTranslation } from "react-i18next";
 import { useLang } from "../../context/LangContext";
 
-const ProjectsSection = () => {
+// Portfolio grid layout variant and uniform media aspect ratio configuration.
+// Possible `DEFAULT_PORTFOLIO_VARIANT` values:
+// - "minimal"      : Variant 01 — Borderless minimalist gallery grid (3 cols)
+// - "framed"       : Variant 02 — Inset framed case study cards with tags & footer CTA (3 cols)
+// - "overlay"      : Variant 03 — Full-bleed geometric tiles with frosted caption dock (4 cols)
+// - "device-stage" : Variant 04 — Contained uncropped object-contain mockup stage (3 cols)
+// - "bento"        : Variant 05 — Asymmetric 2-col featured / 1-col standard bento grid (3 cols)
+// - "hybrid"       : Variant 06 — Polymorphic card dispatcher driven by `project.displayMode` (3 cols)
+const DEFAULT_PORTFOLIO_VARIANT = "hybrid"; // "minimal" | "framed" | "overlay" | "device-stage" | "bento" | "hybrid"
+
+// Possible `DEFAULT_ASPECT_RATIO` values:
+// - "aspect-square"  : 1:1 square (default)
+// - "aspect-[4/3]"   : 4:3 landscape
+// - "aspect-[16/10]" : 16:10 widescreen
+const DEFAULT_ASPECT_RATIO = "aspect-square"; // "aspect-square" | "aspect-[4/3]" | "aspect-[16/10]"
+
+const ProjectsSection = ({
+  variant = DEFAULT_PORTFOLIO_VARIANT,
+  aspectRatio = DEFAULT_ASPECT_RATIO,
+}) => {
   const { isDarkMode } = useTheme();
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
@@ -117,19 +136,13 @@ const ProjectsSection = () => {
               </motion.p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-              {sortedProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  commitDate={resolveProjectDate(project, commitDates)}
-                  isLoadingCommitDate={isLoadingDates}
-                  isDarkMode={isDarkMode}
-                  isBigger={index % 4 === 0 || index % 4 === 3}
-                  staggerIndex={index % 2}
-                />
-              ))}
-            </div>
+            <PortfolioGrid
+              projects={sortedProjects}
+              variant={variant}
+              aspectRatio={aspectRatio}
+              commitDates={commitDates}
+              isLoadingDates={isLoadingDates}
+            />
           </div>
         </motion.section>
       </AnimatePresence>
