@@ -209,7 +209,7 @@ const HeroSection = () => {
                           textShadow: "0 4px 24px rgba(0, 168, 255, 0.25)",
                         }}
                       >
-                        {t("Experiences")},
+                        {t("Experiences")}،
                       </span>
                       <br />
                       <span
@@ -398,7 +398,7 @@ const HeroSection = () => {
                     // className='text-blue-500 font-medium'
                     style={{ textShadow: "0 4px 24px rgba(0, 168, 255, 0.25)" }}
                   >
-                    {t("Experiences")} ,
+                    {t("Experiences")}{lang === "Fa" ? "،" : ","}
                   </span>
                   <br />
                   <span

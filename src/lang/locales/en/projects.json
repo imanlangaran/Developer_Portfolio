@@ -2,7 +2,7 @@
   "Featured Work": "Featured Work",
   "Recent": "Recent",
   "Projects": "Projects",
-  "project subtitle": "A collection of projects that showcase my experience in building modern web application and solving complex problems.",
+  "project subtitle": "A collection of projects that showcase my experience in building modern web applications and solving complex problems.",
 
   "E-Commerce Platform": "E-Commerce Platform",
   "Blog App with AI Post Generator": "Blog App with AI Post Generator",
@@ -12,10 +12,10 @@
   "A full-stack blog app using the MERN stack with full Markdown support, tag": "A full-stack blog app using the MERN stack with full Markdown support, tag",
   "Collaborative project management tool with real-time updates, team chat, and": "Collaborative project management tool with real-time updates, team chat, and",
 
-  "project title 1": "Library Managment",
-  "project description 1": "A full-stack library management system, sing up new members after confirmation, adding, borrowing, deleting books and ... ",
+  "project title 1": "Library Management",
+  "project description 1": "A full-stack library management system with member approval workflows, book cataloging, borrowing, and inventory management.",
 
-  "project title 2": "React Native Movie app",
+  "project title 2": "React Native Movie App",
   "project description 2": "Developed a mobile application that integrates with external movie APIs to fetch and display comprehensive movie information. The app provides users with detailed insights including summaries, ratings, cast information, and other relevant metadata through a clean and user-friendly interface.",
 
   "project title 3": "Session Summarizer",

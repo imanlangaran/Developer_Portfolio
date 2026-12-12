@@ -26,14 +26,14 @@ export const SKILLS_CATEGORY = [
   {
     title: 'Frontend',
     icon: Code2,
-    description: 'Cafting beautifull, responsive user interfaces',
+    description: 'Crafting beautiful, responsive user interfaces',
     skills: [
       { name: 'JavaScript', level: 99, color: 'bg-yellow-400' },
       { name: 'React', level: 95, color: 'bg-blue-500' },
       { name: 'Next.js', level: 95, color: 'bg-slate-500' },
       { name: 'React Native', level: 85, color: 'bg-pink-500' },
-      { name: 'Tailwind Css', level: 92, color: 'bg-cyan-500' },
-      { name: 'TypesScript', level: 90, color: 'bg-blue-600' },
+      { name: 'Tailwind CSS', level: 92, color: 'bg-cyan-500' },
+      { name: 'TypeScript', level: 90, color: 'bg-blue-600' },
     ],
   },
   {
@@ -53,7 +53,7 @@ export const SKILLS_CATEGORY = [
     icon: Database,
     description: 'Managing and optimizing data storages',
     skills: [
-      { name: 'Sql', level: 90, color: 'bg-blue-700' },
+      { name: 'SQL', level: 90, color: 'bg-blue-700' },
       { name: 'MongoDB', level: 80, color: 'bg-green-600' },
       { name: 'PostgreSQL', level: 88, color: 'bg-indigo-600' },
       { name: 'SQLite', level: 82, color: 'bg-yellow-600' },
@@ -63,7 +63,7 @@ export const SKILLS_CATEGORY = [
   {
     title: 'DevOps',
     icon: Cloud,
-    description: 'Developing and Scalling applications',
+    description: 'Developing and scaling applications',
     skills: [
       { name: 'Docker', level: 90, color: 'bg-blue-600' },
       // { name: 'AWS', level: 88, color: 'bg-orange-600' },
@@ -85,7 +85,7 @@ export const TECH_STACK = [
   'CSS3',
   'Vite',
   'Figma',
-  'FastApi',
+  'FastAPI',
   'Python',
   'C++',
   'Arduino',
@@ -93,10 +93,9 @@ export const TECH_STACK = [
 ];
 
 export const STATS = [
-  // { number: '50+', label: 'Projects Completed' },
-  { number: '2+', label: 'Years Experience' },
+  { number: '3+', label: 'Years Experience' },
+  { number: '10+', label: 'Projects Built' },
   { number: '20+', label: 'Technologies' },
-  // { number: '100%', label: 'Clients Satisfaction' },
 ];
 
 
@@ -209,7 +208,7 @@ export const PROJECTS = [
     title: "project title 3",
     description: "project description 3",
     image: false,
-    tags: ["Python", "FastApi", "Swagger", "MySQL"],
+    tags: ["Python", "FastAPI", "Swagger", "MySQL"],
     githubUrl: "https://github.com/imanlangaran/SpeachToSummaryText_backend",
     type: "public",
     featured: true,
@@ -314,31 +313,31 @@ export const JOURNEY_STEPS = [
   },
   {
     year: "2021",
-    title: "Getting into trading and Bots",
+    title: "Getting into Trading and Bots",
     company: "Self-taught",
     description: "JOURNEY_STEP_2",
     description_text:
-      "started to getting into trading forex indexes and writing innovative strategies and combining and creating indicator",
+      "Started trading forex indices, building automated bots, and creating custom technical indicators.",
     icon: Briefcase,
     color: "bg-green-500",
   },
   {
     year: "2022",
-    title: "getting interested in ML and AI",
+    title: "Getting Interested in ML and AI",
     company: "University of Imam Reza",
     description: "JOURNEY_STEP_3",
     description_text:
-      "started to learn Python and implementing simple models in python",
+      "Started learning Python and implementing foundational machine learning models.",
     icon: GraduationCap,
     color: "bg-purple-500",
   },
   {
     year: "2023",
-    title: "First internship",
+    title: "First Internship",
     company: "University of Imam Reza",
     description: "JOURNEY_STEP_4",
     description_text:
-      "I got my first internship in Imam Reza university as tech support",
+      "Completed my first internship at Imam Reza University as a technical support specialist.",
     icon: Rocket,
     color: "bg-orange-500",
   },
@@ -348,17 +347,17 @@ export const JOURNEY_STEPS = [
     company: "DPM",
     description: "JOURNEY_STEP_5",
     description_text:
-      "Currently working as technical support for Integrated system of SADAF and POOYA (Ferdowsi university of Mashhad)",
+      "Worked as technical support for the integrated SADAF and POOYA systems (Ferdowsi University of Mashhad).",
     icon: Award,
     color: "bg-pink-500",
   },
   {
     year: "2025",
-    title: "Senior Developer",
+    title: "Node.js Backend Developer",
     company: "PART.CORP",
     description: "JOURNEY_STEP_6",
     description_text:
-      "Currently building innovative solutions and exploring new technologies Like/",
+      "Currently working as a Node.js backend developer on the infrastructure team at PART Corporation.",
     icon: Zap,
     color: "bg-cyan-500",
   }

@@ -27,23 +27,23 @@
   "2025": "2025",
 
   "Started Coding Journey": "Started Coding Journey",
-  "Getting into trading and Bots": "Getting into trading and Bots",
-  "getting interested in ML and AI": "getting interested in ML and AI",
-  "First internship": "First internship",
+  "Getting into Trading and Bots": "Getting into Trading and Bots",
+  "Getting Interested in ML and AI": "Getting Interested in ML and AI",
+  "First Internship": "First Internship",
   "Junior Developer": "Junior Developer",
-  "Senior Developer": "Senior Developer",
+  "Node.js Backend Developer": "Node.js Backend Developer",
 
   "Self-taught": "Self-taught",
   "University of Imam Reza": "University of Imam Reza",
   "DPM": "DPM",
   "PART.CORP": "PART.CORP",
 
-  "JOURNEY_STEP_1": "Began learning Android development and IoT devices that are programmable in arduino and C++.",
-  "JOURNEY_STEP_2": "started to getting into trading forex indexes and writing innovative strategies and combining and creating indicator",
-  "JOURNEY_STEP_3": "started to learn Python and implementing simple models in python",
-  "JOURNEY_STEP_4": "I got my first internship in Imam Reza university as tech support",
-  "JOURNEY_STEP_5": "Worked as technical support for Integrated system of SADAF and POOYA (Ferdowsi university of Mashhad)",
-  "JOURNEY_STEP_6": "Currently employed as Node.js backend developer in infrustructure team at PART Corperation",
+  "JOURNEY_STEP_1": "Began learning Android development and IoT devices programmable with Arduino and C++.",
+  "JOURNEY_STEP_2": "Started trading forex indices, building automated bots, and creating custom technical indicators.",
+  "JOURNEY_STEP_3": "Started learning Python and implementing foundational machine learning models.",
+  "JOURNEY_STEP_4": "Completed my first internship at Imam Reza University as a technical support specialist.",
+  "JOURNEY_STEP_5": "Worked as technical support for the integrated SADAF and POOYA systems (Ferdowsi University of Mashhad).",
+  "JOURNEY_STEP_6": "Currently employed as a Node.js backend developer on the infrastructure team at PART Corporation.",
 
   "Ready to bring your ideas to life?": "Ready to bring your ideas to life?",
   "Let's Work Together": "Let's Work Together"
