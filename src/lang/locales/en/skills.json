@@ -1,12 +1,15 @@
 {
-  "Technical Experiense": "Technical Experiense",
+  "Technical Experience": "Technical Experience",
   "Skills &": "Skills &",
   "Technologies": "Technologies",
   "skills subtitle": "A comprehensive toolkit for building modern, scalable web applications from concept to deployment.",
-  "Also Wirking With": "Also Wirking With",
+  "Also Working With": "Also Working With",
 
-  "Cafting beautifull, responsive user interfaces": "Cafting beautifull, responsive user interfaces",
+  "Crafting beautiful, responsive user interfaces": "Crafting beautiful, responsive user interfaces",
   "Building robust server-side solutions": "Building robust server-side solutions",
   "Managing and optimizing data storages": "Managing and optimizing data storages",
-  "Developing and Scalling applications": "Developing and Scalling applications"
+  "Developing and scaling applications": "Developing and scaling applications",
+
+  "Years Experience": "Years Experience",
+  "Projects Built": "Projects Built"
 }

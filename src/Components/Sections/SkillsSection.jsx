@@ -171,7 +171,7 @@ const SkillsSection = () => {
                 className={`text-sm uppercase ${lang === "En" ? "tracking-widest" : ""
                   } ${isDarkMode ? "text-gray-500" : "text-gray-600"} mb-4`}
               >
-                {t("Technical Experiense")}
+                {t("Technical Experience")}
               </motion.div>
 
               <motion.h2
@@ -361,7 +361,7 @@ const SkillsSection = () => {
             >
               <motion.div variants={itemVariants} className="text-center mb-8">
                 <h3 className="text-xl font-medium mb-4">
-                  {t("Also Wirking With")}
+                  {t("Also Working With")}
                 </h3>
               </motion.div>
 
@@ -388,7 +388,7 @@ const SkillsSection = () => {
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
               variants={containerVariants}
-              className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8"
+              className="mt-20 grid grid-cols-1 sm:grid-cols-3 max-w-2xl mx-auto gap-8"
             >
               {STATS.map((stat) => (
                 <motion.div
@@ -403,7 +403,7 @@ const SkillsSection = () => {
                     className={`text-sm ${isDarkMode ? "text-gray-400" : "text-gray-600"
                       }`}
                   >
-                    {stat.label}
+                    {t(stat.label)}
                   </div>
                 </motion.div>
               ))}

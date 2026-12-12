@@ -13,6 +13,7 @@ const ProjectCard = ({
   commitDate,
   isLoadingCommitDate,
   isBigger = false,
+  staggerIndex = 0,
 }) => {
   const { t } = useTranslation('projects');
   const navigate = useNavigate();
@@ -23,7 +24,8 @@ const ProjectCard = ({
       y: 0,
       opacity: 1,
       transition: {
-        duration: 0.6,
+        duration: 0.4,
+        delay: staggerIndex * 0.08,
         ease: "easeOut",
       },
     },
@@ -43,6 +45,9 @@ const ProjectCard = ({
       id={`project-card-${project.id}`}
       layoutId={`project-card-${project.id}`}
       variants={cardVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
       whileHover={{
         y: -6,
         transition: { duration: 0.25, ease: "easeOut" },

@@ -1,12 +1,15 @@
 {
-  "Technical Experiense": "تجربیات فنی",
-  "Skills &": "مهارتها و",
-  "Technologies": "تکنولوژیها",
-  "skills subtitle": "یک جعبه ابزار جامع برای ساخت برنامه‌های وب مدرن و مقیاس‌پذیر از مفهوم تا استقرار.",
-  "Also Wirking With": "با اینا هم کار میکنم",
+  "Technical Experience": "تجربیات فنی",
+  "Skills &": "مهارت‌ها و",
+  "Technologies": "تکنولوژی‌ها",
+  "skills subtitle": "مجموعه‌ای جامع از ابزارها برای ساخت برنامه‌های وب مدرن و مقیاس‌پذیر از ایده تا استقرار.",
+  "Also Working With": "سایر ابزارها و فناوری‌ها",
 
-  "Cafting beautifull, responsive user interfaces": "ساخت رابط‌های کاربری زیبا و واکنش‌گرا",
-  "Building robust server-side solutions": "ساخت راهکارهای قوی سمت سرور",
+  "Crafting beautiful, responsive user interfaces": "ساخت رابط‌های کاربری زیبا و واکنش‌گرا",
+  "Building robust server-side solutions": "ساخت راهکارهای پایدار سمت سرور",
   "Managing and optimizing data storages": "مدیریت و بهینه‌سازی ذخیره‌سازی داده‌ها",
-  "Developing and Scalling applications": "توسعه و مقیاس‌بندی برنامه‌ها"
+  "Developing and scaling applications": "توسعه و مقیاس‌بندی برنامه‌ها",
+
+  "Years Experience": "سال تجربه",
+  "Projects Built": "پروژه ساخته‌شده"
 }

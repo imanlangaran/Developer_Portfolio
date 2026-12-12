@@ -39,7 +39,7 @@ const TextInput = ({
       />
       <label
         htmlFor={id}
-        className="text-sm absolute left-4 top-2 pointer-events-none origin-left"
+        className="text-sm absolute start-4 top-2 pointer-events-none origin-left rtl:origin-right"
       >
         {label}
       </label>

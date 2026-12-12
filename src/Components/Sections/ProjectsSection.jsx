@@ -117,12 +117,7 @@ const ProjectsSection = () => {
               </motion.p>
             </motion.div>
 
-            <motion.div
-              initial="hidden"
-              animate={isInView ? "visible" : "hidden"}
-              variants={containerVariants}
-              className="grid grid-cols-1 md:grid-cols-5 gap-6"
-            >
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
               {sortedProjects.map((project, index) => (
                 <ProjectCard
                   key={project.id}
@@ -131,9 +126,10 @@ const ProjectsSection = () => {
                   isLoadingCommitDate={isLoadingDates}
                   isDarkMode={isDarkMode}
                   isBigger={index % 4 === 0 || index % 4 === 3}
+                  staggerIndex={index % 2}
                 />
               ))}
-            </motion.div>
+            </div>
           </div>
         </motion.section>
       </AnimatePresence>

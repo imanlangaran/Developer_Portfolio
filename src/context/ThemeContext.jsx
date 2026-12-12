@@ -2,10 +2,21 @@ import { createContext, useContext, useEffect, useState } from "react"
 
 const ThemeContext = createContext();
 
+const getInitialTheme = () => {
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+  } catch {
+    /* ignore */
+  }
+  return 'light';
+};
+
 export const ThemeProvider = ({ children }) => {
-  const [isDarkMode, toggleDarkMode] = useState(
-    localStorage.getItem('theme') || 'light'
-  )
+  const [isDarkMode, toggleDarkMode] = useState(getInitialTheme)
 
   useEffect(() => {
     const root = window.document.documentElement;
