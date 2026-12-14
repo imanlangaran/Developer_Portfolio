@@ -13,34 +13,41 @@
   "Collaborative project management tool with real-time updates, team chat, and": "Collaborative project management tool with real-time updates, team chat, and",
 
   "project title 1": "Library Management",
-  "project description 1": "A full-stack library management system with member approval workflows, book cataloging, borrowing, and inventory management.",
+  "project description 1": "A web portal for libraries to manage book inventories, approve new members, and track borrowing and returns.",
 
   "project title 2": "React Native Movie App",
-  "project description 2": "Developed a mobile application that integrates with external movie APIs to fetch and display comprehensive movie information. The app provides users with detailed insights including summaries, ratings, cast information, and other relevant metadata through a clean and user-friendly interface.",
+  "project description 2": "A mobile app for browsing movies, checking ratings, reading summaries, and exploring cast details in a fast, clean interface.",
 
   "project title 3": "Session Summarizer",
-  "project description 3": "An AI-powered conversation analysis platform that processes recorded voice sessions, transcribes and analyzes interactions using custom system prompts, and generates structured outputs including summaries, insights, and contextual session reports.",
+  "project description 3": "An AI tool that turns recorded voice meetings into clear written summaries, key takeaways, and structured reports automatically.",
 
   "project title 4": "Telegram Product Catalog Bot",
-  "project description 4": "A Telegram bot application for managing and showcasing products through an interactive chat interface. The project uses TinyDB for lightweight data storage and supports role-based access with admin and regular users. Admins can manage product information, including descriptions, images, and videos, while normal users can browse and select products directly from the bot's product list. The system provides a simple and user-friendly way to display multimedia product catalogs inside Telegram.",
+  "project description 4": "A Telegram storefront bot where business owners upload product photos, videos, and prices, and customers browse and pick items inside chat.",
 
   "project title 5": "3D Portfolio Website",
-  "project description 5": "A modern interactive 3D portfolio website built with React and Vite, featuring smooth animations, responsive design, and immersive visual elements to showcase projects, skills, and personal information in an engaging user experience.",
+  "project description 5": "An interactive 3D showcase website with smooth motion and responsive design for presenting creative work and personal profiles.",
 
   "project title 6": "React Native Dental Lab",
-  "project description 6": "A modern React Native dental laboratory management application built with Expo and TypeScript, featuring accounting management, doctor and clinic record handling, multilingual support, local database integration with Drizzle ORM, and a scalable mobile-first architecture designed for efficient dental lab workflows.",
+  "project description 6": "A bilingual mobile app for dental laboratories to manage doctor and clinic records, track orders, and handle daily accounting offline.",
 
   "project title 7": "Pulse Oximeter Monitoring System",
-  "project description 7": "An embedded systems and IoT-based pulse oximeter project developed with Arduino and MAX30102 sensor technology to measure real-time heart rate (BPM) and blood oxygen saturation (SpO₂). The system features sensor integration through I2C communication, real-time biomedical data processing, and serial/OLED visualization for healthcare and biomedical engineering applications.",
+  "project description 7": "A compact health-monitoring hardware prototype that measures real-time heart rate and blood oxygen levels and displays live readings on a screen.",
 
   "project title 8": "React Native Budget Buddy",
-  "project description 8": "A modern React Native budgeting and personal finance management application built with Expo, featuring expense tracking, budget management, transaction monitoring, and a clean mobile-first user interface designed to help users manage daily financial activities efficiently.",
+  "project description 8": "A personal finance mobile app that helps users log daily expenses, set monthly budgets, and track spending habits at a glance.",
 
   "project title 9": "Trade Agent",
-  "project description 9": "An AI-powered, read-only market analysis agent. It syncs multi-timeframe candle history into isolated Parquet stores, computes indicators deterministically outside the AI, and hands pre-computed snapshots to an LLM reasoning layer that evaluates a markdown-defined strategy and issues auditable entry/exit/risk proposals through a deterministic risk gate. The pipeline splits into an offline analyze run and a network sync run with a cron-style scheduler, every run is recorded as a JSON audit trail, and a FastAPI chart bridge draws the agent's trendlines on a live MetaTrader 5 chart. The agent can read and analyze, but it never executes a trade.",
+  "project description 9": "An AI market-analysis assistant that monitors price charts, evaluates trading rules, and draws trendlines and risk proposals without ever placing trades automatically.",
 
   "project title 10": "Adobe Connect File Recorder",
-  "project description 10": "High-performance CLI tool and background worker queue service that downloads and reconstructs legacy Adobe Connect Standard AV (FLV/VP6 + Nellymoser) offline archives into synchronized 720p MP4 videos with burned-in attendee and chat sidebars.",
+  "project description 10": "An automated tool that converts legacy Adobe Connect class recordings into ready-to-share HD MP4 videos complete with the attendee list and chat history.",
+  "Filter projects": "Filter projects",
+  "Filter All": "All",
+  "Filter Web Apps": "Web Apps",
+  "Filter Mobile Apps": "Mobile Apps",
+  "Filter AI & Tools": "AI, Bots & Tools",
+  "Show All Projects": "Show All Projects ({{count}})",
+  "Show Fewer Projects": "Show Fewer Projects",
   "CLI & Media Tool": "CLI & Media Tool",
   "About Project": "About Project",
   "Tech Stack": "Tech Stack",

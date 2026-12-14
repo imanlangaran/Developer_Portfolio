@@ -5,6 +5,9 @@ import { FiGithub } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import PlaceHolder from "./PlaceHolder";
 import ProjectMetaLine from "./ProjectMetaLine";
+import { formatNumber } from "../utils/formatRelativeTime";
+
+const MAX_CARD_TAGS = 3;
 
 // ponytail: 5-column bento layout alternating 3:2 and 2:3 columns on wide screens; upgrade to layout config if custom ratios are needed.
 const ProjectCard = ({
@@ -14,8 +17,9 @@ const ProjectCard = ({
   isLoadingCommitDate,
   isBigger = false,
   staggerIndex = 0,
+  animateState,
 }) => {
-  const { t } = useTranslation('projects');
+  const { t, i18n } = useTranslation('projects');
   const navigate = useNavigate();
 
   const cardVariants = {
@@ -46,8 +50,9 @@ const ProjectCard = ({
       layoutId={`project-card-${project.id}`}
       variants={cardVariants}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      {...(animateState
+        ? { animate: animateState }
+        : { whileInView: "visible", viewport: { once: true, amount: 0.1 } })}
       whileHover={{
         y: -6,
         transition: { duration: 0.25, ease: "easeOut" },
@@ -175,7 +180,7 @@ const ProjectCard = ({
           </div>
 
           <div className="flex flex-wrap gap-2 pt-4">
-            {project.tags.map((tag, i) => (
+            {project.tags.slice(0, MAX_CARD_TAGS).map((tag, i) => (
               <span
                 key={i}
                 className={`text-xs px-3 py-1 rounded-full ${
@@ -187,6 +192,19 @@ const ProjectCard = ({
                 {tag}
               </span>
             ))}
+            {project.tags.length > MAX_CARD_TAGS && (
+              <span
+                dir="ltr"
+                title={project.tags.slice(MAX_CARD_TAGS).join(", ")}
+                className={`text-xs px-3 py-1 rounded-full ${
+                  isDarkMode
+                    ? "bg-gray-800/50 text-gray-400 border border-gray-700/40"
+                    : "bg-gray-100/80 text-gray-500 border border-gray-200"
+                }`}
+              >
+                +{formatNumber(project.tags.length - MAX_CARD_TAGS, i18n.language)}
+              </span>
+            )}
           </div>
         </div>
       </div>
