@@ -10,7 +10,7 @@ import CtaButton from "./Button/CtaButton";
 import LangToggle from "./Preferences/LangToggle";
 import ThemeToggle from "./Preferences/ThemeToggle";
 
-const navLinks = ["Home", "Skills", "Work", "About"];
+const navLinks = ["Home", "Work", "About", "Skills"];
 
 const NavBar = () => {
   const { isDarkMode } = useTheme();
