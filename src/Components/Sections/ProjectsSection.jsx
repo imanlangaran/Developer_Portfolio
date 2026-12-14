@@ -1,7 +1,8 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion, useInView } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import {
   containerVariants,
   getChangeLangDuration,
@@ -12,44 +13,37 @@ import {
   resolveProjectDate,
   useProjectDates,
 } from "../../hooks/useProjectDates";
-import { PortfolioGrid } from "../PortfolioGrid";
+import { formatNumber } from "../../utils/formatRelativeTime";
+import { DEFAULT_ASPECT_RATIO, PortfolioGrid } from "../PortfolioGrid";
 import { useTranslation } from "react-i18next";
 import { useLang } from "../../context/LangContext";
 
-// Portfolio grid layout variant and uniform media aspect ratio configuration.
-// Possible `DEFAULT_PORTFOLIO_VARIANT` values:
-// - "minimal"      : Variant 01 — Borderless minimalist gallery grid (3 cols)
-// - "framed"       : Variant 02 — Inset framed case study cards with tags & footer CTA (3 cols)
-// - "overlay"      : Variant 03 — Full-bleed geometric tiles with frosted caption dock (4 cols)
-// - "device-stage" : Variant 04 — Contained uncropped object-contain mockup stage (3 cols)
-// - "bento"        : Variant 05 — Asymmetric 2-col featured / 1-col standard bento grid (3 cols)
-// - "hybrid"       : Variant 06 — Polymorphic card dispatcher driven by `project.displayMode` (3 cols)
-const DEFAULT_PORTFOLIO_VARIANT = "hybrid"; // "minimal" | "framed" | "overlay" | "device-stage" | "bento" | "hybrid"
+const INITIAL_VISIBLE_COUNT = 4;
 
-// Possible `DEFAULT_ASPECT_RATIO` values:
-// - "aspect-square"  : 1:1 square (default)
-// - "aspect-[4/3]"   : 4:3 landscape
-// - "aspect-[16/10]" : 16:10 widescreen
-const DEFAULT_ASPECT_RATIO = "aspect-square"; // "aspect-square" | "aspect-[4/3]" | "aspect-[16/10]"
-
-const ProjectsSection = ({
-  variant = DEFAULT_PORTFOLIO_VARIANT,
-  aspectRatio = DEFAULT_ASPECT_RATIO,
-}) => {
+const ProjectsSection = ({ aspectRatio = DEFAULT_ASPECT_RATIO }) => {
   const { isDarkMode } = useTheme();
   const sectionRef = useRef(null);
+  const extraContainerRef = useRef(null);
+  const anchorTimerRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-  const { t } = useTranslation('projects');
+  const { t, i18n } = useTranslation("projects");
   const { lang } = useLang();
-  const {
-    dates: commitDates,
-    isLoading: isLoadingDates,
-  } = useProjectDates();
+  const [showAll, setShowAll] = useState(false);
+  const { dates: commitDates, isLoading: isLoadingDates } = useProjectDates();
 
-  // Latest → oldest by last commit; projects without any known date sink to the bottom.
+  // Curate for non-technical visitors: projects with real screenshots first,
+  // then featured projects, then newest -> oldest by last commit date.
   const sortedProjects = useMemo(
     () =>
       [...PROJECTS].sort((a, b) => {
+        const hasImageA = Boolean(a.image);
+        const hasImageB = Boolean(b.image);
+        if (hasImageA !== hasImageB) return hasImageA ? -1 : 1;
+
+        const featuredA = Boolean(a.featured);
+        const featuredB = Boolean(b.featured);
+        if (featuredA !== featuredB) return featuredA ? -1 : 1;
+
         const dateA = resolveProjectDate(a, commitDates);
         const dateB = resolveProjectDate(b, commitDates);
         if (!dateA && !dateB) return 0;
@@ -60,20 +54,63 @@ const ProjectsSection = ({
     [commitDates]
   );
 
+  const initialProjects = sortedProjects.slice(0, INITIAL_VISIBLE_COUNT);
+  const extraProjects = sortedProjects.slice(INITIAL_VISIBLE_COUNT);
+  const hasMoreProjects = extraProjects.length > 0;
+
+  useEffect(() => {
+    return () => {
+      if (anchorTimerRef.current) clearTimeout(anchorTimerRef.current);
+      document.documentElement.style.overflowAnchor = "";
+    };
+  }, []);
+
+  const disableScrollAnchoringTemporarily = () => {
+    document.documentElement.style.overflowAnchor = "none";
+    if (anchorTimerRef.current) clearTimeout(anchorTimerRef.current);
+    anchorTimerRef.current = setTimeout(() => {
+      document.documentElement.style.overflowAnchor = "";
+      anchorTimerRef.current = null;
+    }, 650);
+  };
+
+  const handleToggleShowAll = () => {
+    disableScrollAnchoringTemporarily();
+
+    if (showAll) {
+      const sectionEl = sectionRef.current;
+      const extraHeight = extraContainerRef.current?.offsetHeight || 0;
+      setShowAll(false);
+
+      if (sectionEl) {
+        const rect = sectionEl.getBoundingClientRect();
+        const sectionTop = rect.top + window.scrollY;
+        const collapsedBottom = rect.bottom + window.scrollY - extraHeight;
+        const targetY = Math.max(
+          sectionTop,
+          collapsedBottom - window.innerHeight
+        );
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      }
+    } else {
+      setShowAll(true);
+    }
+  };
+
   return (
     <div
       className={`min-h-screen transition-all duration-500 ${
         isDarkMode ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
       }`}
       ref={sectionRef}
+      style={{ overflowAnchor: "none" }}
     >
       <AnimatePresence mode="wait">
         <motion.section
           id="work"
           className={`py-24 px-6 ${
             isDarkMode ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
-          } 
-        relative overflow-hidden `}
+          } relative overflow-hidden`}
           key={lang}
           initial={{ opacity: 0, x: 0 }}
           animate={{ opacity: 1, x: 0 }}
@@ -131,18 +168,78 @@ const ProjectsSection = ({
                   isDarkMode ? "text-gray-400" : "text-gray-600"
                 } max-w-2xl mx-auto font-light`}
               >
-                {/* A collection of projects that showcase my experiense in building modern web application and solving complex problems. */}
                 {t("project subtitle")}
               </motion.p>
             </motion.div>
 
-            <PortfolioGrid
-              projects={sortedProjects}
-              variant={variant}
-              aspectRatio={aspectRatio}
-              commitDates={commitDates}
-              isLoadingDates={isLoadingDates}
-            />
+            <div id="projects-grid">
+              <PortfolioGrid
+                projects={initialProjects}
+                aspectRatio={aspectRatio}
+                commitDates={commitDates}
+                isLoadingDates={isLoadingDates}
+              />
+
+              {hasMoreProjects && (
+                <div
+                  ref={extraContainerRef}
+                  aria-hidden={!showAll}
+                  className={`grid transition-[grid-template-rows,opacity,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    showAll
+                      ? "grid-rows-[1fr] opacity-100 visible"
+                      : "grid-rows-[0fr] opacity-0 invisible pointer-events-none"
+                  }`}
+                >
+                  <div className="overflow-hidden -mx-2 px-2">
+                    <div className="pt-6 pb-3">
+                      <PortfolioGrid
+                        projects={extraProjects}
+                        aspectRatio={aspectRatio}
+                        commitDates={commitDates}
+                        isLoadingDates={isLoadingDates}
+                        animateState={showAll ? "visible" : "hidden"}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {hasMoreProjects && (
+              <div className="mt-12 flex justify-center">
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  aria-expanded={showAll}
+                  aria-controls="projects-grid"
+                  onClick={handleToggleShowAll}
+                  className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium border transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                    isDarkMode
+                      ? "bg-gray-900/80 border-gray-700 text-gray-200 hover:border-blue-500/60 hover:text-white"
+                      : "bg-white border-gray-300 text-gray-800 hover:border-blue-500/60 hover:text-gray-900 shadow-sm"
+                  }`}
+                >
+                  <span>
+                    {showAll
+                      ? t("Show Fewer Projects")
+                      : t("Show All Projects", {
+                          count: formatNumber(
+                            sortedProjects.length,
+                            i18n.language
+                          ),
+                        })}
+                  </span>
+                  <motion.span
+                    animate={{ rotate: showAll ? 180 : 0 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className="inline-flex"
+                  >
+                    <ChevronDown size={16} aria-hidden="true" />
+                  </motion.span>
+                </motion.button>
+              </div>
+            )}
           </div>
         </motion.section>
       </AnimatePresence>

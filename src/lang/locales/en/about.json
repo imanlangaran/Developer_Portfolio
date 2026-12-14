@@ -4,8 +4,8 @@
   "Me": "Me",
 
   "My Mission": "My Mission",
-  "about subtitle": "I'm Iman, a creative problem-solver passionate about building web and mobile apps. I enjoy tackling unique challenges and bringing creative ideas to life—whether it's a practical web app, a sleek mobile solution, or experimenting with new technologies.",
-  "about subtitle2": "I get excited about tech, learning, and building. My free time is often spent watching tutorial videos and exploring new tools and frameworks to sharpen my skills.",
+  "about subtitle": "I'm Iman, a creative problem-solver passionate about building web and mobile apps. I enjoy tackling unique challenges and bringing creative ideas to life, whether it's a practical web app, a sleek mobile solution, or an automated AI tool.",
+  "about subtitle2": "I started coding in 2020 with Android and IoT hardware, moved into automated trading bots and Python machine learning, and now focus on building reliable, user-friendly software for real people and businesses.",
 
   "What I Love Building": "What I Love Building",
   "User Experience": "User Experience",
@@ -16,34 +16,6 @@
   "Always exploring new technologies and best practices": "Always exploring new technologies and best practices",
 
   "Crafted with passion by": "Crafted with passion by",
-
-  "My Developer Journey": "My Developer Journey",
-
-  "2020": "2020",
-  "2021": "2021",
-  "2022": "2022",
-  "2023": "2023",
-  "2024": "2024",
-  "2025": "2025",
-
-  "Started Coding Journey": "Started Coding Journey",
-  "Getting into Trading and Bots": "Getting into Trading and Bots",
-  "Getting Interested in ML and AI": "Getting Interested in ML and AI",
-  "First Internship": "First Internship",
-  "Junior Developer": "Junior Developer",
-  "Node.js Backend Developer": "Node.js Backend Developer",
-
-  "Self-taught": "Self-taught",
-  "University of Imam Reza": "University of Imam Reza",
-  "DPM": "DPM",
-  "PART.CORP": "PART.CORP",
-
-  "JOURNEY_STEP_1": "Began learning Android development and IoT devices programmable with Arduino and C++.",
-  "JOURNEY_STEP_2": "Started trading forex indices, building automated bots, and creating custom technical indicators.",
-  "JOURNEY_STEP_3": "Started learning Python and implementing foundational machine learning models.",
-  "JOURNEY_STEP_4": "Completed my first internship at Imam Reza University as a technical support specialist.",
-  "JOURNEY_STEP_5": "Worked as technical support for the integrated SADAF and POOYA systems (Ferdowsi University of Mashhad).",
-  "JOURNEY_STEP_6": "Currently employed as a Node.js backend developer on the infrastructure team at PART Corporation.",
 
   "Ready to bring your ideas to life?": "Ready to bring your ideas to life?",
   "Let's Work Together": "Let's Work Together"

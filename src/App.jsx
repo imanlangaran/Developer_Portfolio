@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import NavBar from "./Components/NavBar";
 import HeroSection from "./Components/Sections/HeroSection";
-import SkillsSection from "./Components/Sections/SkillsSection";
 import ProjectsSection from "./Components/Sections/ProjectsSection";
+import ExperienceSection from "./Components/Sections/ExperienceSection";
 import AboutSection from "./Components/Sections/AboutSection";
+import SkillsSection from "./Components/Sections/SkillsSection";
 import ContactSection from "./Components/Sections/ContactSection";
 import Footer from "./Components/Sections/Footer";
 
@@ -104,9 +105,10 @@ const App = () => {
     <>
       <NavBar />
       <HeroSection />
-      <SkillsSection />
       <ProjectsSection />
+      <ExperienceSection />
       <AboutSection />
+      <SkillsSection />
       <ContactSection />
       <Footer />
       {/* Floating scroll-to-top button (watches the window scroll) */}

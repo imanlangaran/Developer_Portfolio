@@ -14,7 +14,7 @@ const extractYear = (isoDate) => {
 };
 
 /**
- * Normalizes either a standard `ProjectItem` or a legacy `data.js` `Project`
+ * Normalizes either a standard `ProjectItem` or a `data.js` `Project`
  * into the unified `ProjectItem` shape, applying i18n translation when keys match.
  *
  * @param {import("./constants").ProjectItem | import("../../utils/data").Project} item
@@ -46,7 +46,7 @@ export const normalizeProjectItem = (item, { t, commitDates } = {}) => {
         ? item.image
         : "";
 
-  const imageAlt = item.imageAlt || (category ? `${title} — ${category}` : title);
+  const imageAlt = item.imageAlt || (category ? `${title} - ${category}` : title);
   const href = item.href || `/project/${id}`;
 
   return {
@@ -61,8 +61,6 @@ export const normalizeProjectItem = (item, { t, commitDates } = {}) => {
     tags: Array.isArray(item.tags) ? item.tags : [],
     href,
     featured: Boolean(item.featured),
-    displayMode: item.displayMode,
-    metrics: Array.isArray(item.metrics) ? item.metrics : undefined,
     rawProject: item,
     commitDate,
   };

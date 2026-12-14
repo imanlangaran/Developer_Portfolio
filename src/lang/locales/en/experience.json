@@ -1,0 +1,32 @@
+{
+  "Career History": "Career History",
+  "Work": "Work",
+  "Experience": "Experience",
+  "experience subtitle": "Organizations and teams where I have built, supported, and maintained real-world software systems.",
+  "Current": "Current",
+  "EXP_TYPE_FULLTIME": "Full-time",
+  "EXP_TYPE_INTERNSHIP": "Internship",
+
+  "EXP_1_PERIOD": "2025 – Present",
+  "EXP_1_TITLE": "Node.js Backend Developer",
+  "EXP_1_COMPANY": "PART Corporation",
+  "EXP_1_SUMMARY": "Developing and maintaining core backend services and server infrastructure for production software systems on the infrastructure team.",
+  "EXP_1_TAG_1": "Backend Infrastructure",
+  "EXP_1_TAG_2": "Node.js Services",
+  "EXP_1_TAG_3": "System Reliability",
+
+  "EXP_2_PERIOD": "2024",
+  "EXP_2_TITLE": "Technical Support & Junior Developer",
+  "EXP_2_COMPANY": "DPM",
+  "EXP_2_SUMMARY": "Provided technical support, troubleshooting, and day-to-day operational maintenance for the integrated SADAF and POOYA systems at Ferdowsi University of Mashhad.",
+  "EXP_2_TAG_1": "University Systems (SADAF & POOYA)",
+  "EXP_2_TAG_2": "Technical Support",
+  "EXP_2_TAG_3": "Issue Resolution",
+
+  "EXP_3_PERIOD": "2023",
+  "EXP_3_TITLE": "Technical Support Intern",
+  "EXP_3_COMPANY": "University of Imam Reza",
+  "EXP_3_SUMMARY": "Completed an on-site internship supporting campus software systems, diagnosing user issues, and assisting with technical operations.",
+  "EXP_3_TAG_1": "Systems Support",
+  "EXP_3_TAG_2": "Troubleshooting"
+}
