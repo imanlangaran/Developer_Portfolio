@@ -6,6 +6,7 @@ import common_en from "./locales/en/common.json";
 import hero_en from "./locales/en/hero.json";
 import skills_en from "./locales/en/skills.json";
 import projects_en from "./locales/en/projects.json";
+import experience_en from "./locales/en/experience.json";
 import about_en from "./locales/en/about.json";
 import contact_en from "./locales/en/contact.json";
 import footer_en from "./locales/en/footer.json";
@@ -15,6 +16,7 @@ import common_fa from "./locales/fa/common.json";
 import hero_fa from "./locales/fa/hero.json";
 import skills_fa from "./locales/fa/skills.json";
 import projects_fa from "./locales/fa/projects.json";
+import experience_fa from "./locales/fa/experience.json";
 import about_fa from "./locales/fa/about.json";
 import contact_fa from "./locales/fa/contact.json";
 import footer_fa from "./locales/fa/footer.json";
@@ -30,6 +32,7 @@ i18n
         hero: hero_en,
         skills: skills_en,
         projects: projects_en,
+        experience: experience_en,
         about: about_en,
         contact: contact_en,
         footer: footer_en,
@@ -40,6 +43,7 @@ i18n
         hero: hero_fa,
         skills: skills_fa,
         projects: projects_fa,
+        experience: experience_fa,
         about: about_fa,
         contact: contact_fa,
         footer: footer_fa,
@@ -52,6 +56,7 @@ i18n
       "hero",
       "skills",
       "projects",
+      "experience",
       "about",
       "contact",
       "footer",
