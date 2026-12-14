@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import NavBar from "./Components/NavBar";
 import HeroSection from "./Components/Sections/HeroSection";
 import ProjectsSection from "./Components/Sections/ProjectsSection";
+import ExperienceSection from "./Components/Sections/ExperienceSection";
 import AboutSection from "./Components/Sections/AboutSection";
 import SkillsSection from "./Components/Sections/SkillsSection";
 import ContactSection from "./Components/Sections/ContactSection";
@@ -105,6 +106,7 @@ const App = () => {
       <NavBar />
       <HeroSection />
       <ProjectsSection />
+      <ExperienceSection />
       <AboutSection />
       <SkillsSection />
       <ContactSection />

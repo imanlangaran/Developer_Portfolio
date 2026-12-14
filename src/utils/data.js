@@ -1,7 +1,5 @@
 import {
   Code2,
-  GraduationCap,
-  Briefcase,
   Award,
   Rocket,
   Heart,
@@ -308,68 +306,44 @@ export const PROJECTS = [
   }
 ]
 
-export const JOURNEY_STEPS = [
+export const WORK_EXPERIENCE = [
   {
-    year: "2020",
-    title: "Started Coding Journey",
-    company: "Self-taught",
-    description: "JOURNEY_STEP_1",
-    description_text:
-      "Began learning Android development and IoT devices that are programmable in arduino and C++.",
-    icon: Code2,
+    id: "part-corp",
+    periodKey: "EXP_1_PERIOD",
+    titleKey: "EXP_1_TITLE",
+    companyKey: "EXP_1_COMPANY",
+    typeKey: "EXP_TYPE_FULLTIME",
+    summaryKey: "EXP_1_SUMMARY",
+    highlights: ["EXP_1_TAG_1", "EXP_1_TAG_2", "EXP_1_TAG_3"],
+    current: true,
+    icon: Zap,
     color: "bg-blue-500",
   },
   {
-    year: "2021",
-    title: "Getting into Trading and Bots",
-    company: "Self-taught",
-    description: "JOURNEY_STEP_2",
-    description_text:
-      "Started trading forex indices, building automated bots, and creating custom technical indicators.",
-    icon: Briefcase,
-    color: "bg-green-500",
+    id: "dpm",
+    periodKey: "EXP_2_PERIOD",
+    titleKey: "EXP_2_TITLE",
+    companyKey: "EXP_2_COMPANY",
+    typeKey: "EXP_TYPE_FULLTIME",
+    summaryKey: "EXP_2_SUMMARY",
+    highlights: ["EXP_2_TAG_1", "EXP_2_TAG_2", "EXP_2_TAG_3"],
+    current: false,
+    icon: Award,
+    color: "bg-cyan-500",
   },
   {
-    year: "2022",
-    title: "Getting Interested in ML and AI",
-    company: "University of Imam Reza",
-    description: "JOURNEY_STEP_3",
-    description_text:
-      "Started learning Python and implementing foundational machine learning models.",
-    icon: GraduationCap,
+    id: "imam-reza",
+    periodKey: "EXP_3_PERIOD",
+    titleKey: "EXP_3_TITLE",
+    companyKey: "EXP_3_COMPANY",
+    typeKey: "EXP_TYPE_INTERNSHIP",
+    summaryKey: "EXP_3_SUMMARY",
+    highlights: ["EXP_3_TAG_1", "EXP_3_TAG_2"],
+    current: false,
+    icon: Rocket,
     color: "bg-purple-500",
   },
-  {
-    year: "2023",
-    title: "First Internship",
-    company: "University of Imam Reza",
-    description: "JOURNEY_STEP_4",
-    description_text:
-      "Completed my first internship at Imam Reza University as a technical support specialist.",
-    icon: Rocket,
-    color: "bg-orange-500",
-  },
-  {
-    year: "2024",
-    title: "Junior Developer",
-    company: "DPM",
-    description: "JOURNEY_STEP_5",
-    description_text:
-      "Worked as technical support for the integrated SADAF and POOYA systems (Ferdowsi University of Mashhad).",
-    icon: Award,
-    color: "bg-pink-500",
-  },
-  {
-    year: "2025",
-    title: "Node.js Backend Developer",
-    company: "PART.CORP",
-    description: "JOURNEY_STEP_6",
-    description_text:
-      "Currently working as a Node.js backend developer on the infrastructure team at PART Corporation.",
-    icon: Zap,
-    color: "bg-cyan-500",
-  }
-]
+];
 
 export const PASSIONS = [
   {
