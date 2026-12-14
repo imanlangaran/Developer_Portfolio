@@ -4,23 +4,46 @@
  */
 const formatterCache = new Map();
 
-const getFormatter = (locale, numeric) => {
-  const key = `${(locale || "en").toLowerCase()}:${numeric}`;
-  if (!formatterCache.has(key)) {
+const normalizeLocale = (locale) => (locale || "en").toLowerCase();
+
+const getCachedFormatter = (cacheKey, createFormatter, createFallback) => {
+  if (!formatterCache.has(cacheKey)) {
     try {
-      formatterCache.set(
-        key,
-        new Intl.RelativeTimeFormat(key.split(":")[0], { numeric })
-      );
+      formatterCache.set(cacheKey, createFormatter());
     } catch {
       // Unknown/unsupported locale → fall back to English.
-      formatterCache.set(
-        key,
-        new Intl.RelativeTimeFormat("en", { numeric })
-      );
+      formatterCache.set(cacheKey, createFallback());
     }
   }
-  return formatterCache.get(key);
+  return formatterCache.get(cacheKey);
+};
+
+const getFormatter = (locale, numeric) => {
+  const lang = normalizeLocale(locale);
+  return getCachedFormatter(
+    `rtf:${lang}:${numeric}`,
+    () => new Intl.RelativeTimeFormat(lang, { numeric }),
+    () => new Intl.RelativeTimeFormat("en", { numeric })
+  );
+};
+
+/**
+ * Formats a numeric value using the active locale (e.g. `10` in `en`, `۱۰` in `fa`),
+ * sharing the cached `Intl` formatter pattern with `formatRelativeTime`.
+ *
+ * @param {number|string} value
+ * @param {string} [locale] - BCP-47 locale tag (`i18n.language`).
+ * @returns {string}
+ */
+export const formatNumber = (value, locale = "en") => {
+  const num = Number(value);
+  if (Number.isNaN(num)) return String(value ?? "");
+  const lang = normalizeLocale(locale);
+  return getCachedFormatter(
+    `nf:${lang}`,
+    () => new Intl.NumberFormat(lang),
+    () => new Intl.NumberFormat("en")
+  ).format(num);
 };
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
