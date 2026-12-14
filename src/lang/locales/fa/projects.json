@@ -41,11 +41,6 @@
 
   "project title 10": "ضبط‌کننده فایل ادوبی کانکت (ac-rec)",
   "project description 10": "ابزاری خودکار برای تبدیل ضبط‌های قدیمی کلاس‌های Adobe Connect به ویدیوهای باکیفیت MP4 همراه با نمایش لیست حاضرین و تاریخچه چت.",
-  "Filter projects": "فیلتر پروژه‌ها",
-  "Filter All": "همه",
-  "Filter Web Apps": "اپلیکیشن‌های وب",
-  "Filter Mobile Apps": "اپلیکیشن‌های موبایل",
-  "Filter AI & Tools": "هوش مصنوعی، ربات و ابزارها",
   "Show All Projects": "نمایش همه پروژه‌ها ({{count}})",
   "Show Fewer Projects": "نمایش کمتر",
   "CLI & Media Tool": "ابزار خط فرمان و رسانه",
