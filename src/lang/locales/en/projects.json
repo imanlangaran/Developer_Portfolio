@@ -41,9 +41,13 @@
 
   "project title 10": "Adobe Connect File Recorder",
   "project description 10": "An automated tool that converts legacy Adobe Connect class recordings into ready-to-share HD MP4 videos complete with the attendee list and chat history.",
+
+  "project title 11": "Voice Island",
+  "project description 11": "A lightweight Linux Dynamic Island for fully offline speech-to-text, with live voice bars, hotkey dictation, and automatic paste at the cursor.",
   "Show All Projects": "Show All Projects ({{count}})",
   "Show Fewer Projects": "Show Fewer Projects",
   "CLI & Media Tool": "CLI & Media Tool",
+  "Desktop App": "Desktop App",
   "About Project": "About Project",
   "Tech Stack": "Tech Stack",
   "README": "README",
