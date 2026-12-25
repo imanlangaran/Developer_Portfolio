@@ -44,6 +44,9 @@
 
   "project title 11": "Voice Island",
   "project description 11": "A lightweight Linux Dynamic Island for fully offline speech-to-text, with live voice bars, hotkey dictation, and automatic paste at the cursor.",
+
+  "project title 12": "Pool Heating 3D Website",
+  "project description 12": "An interactive 3D website that walks through a pool heating system — from skimmer to pump, sand filter, and heater — with smooth scroll-driven camera transitions, clickable equipment, and Persian narration.",
   "Show All Projects": "Show All Projects ({{count}})",
   "Show Fewer Projects": "Show Fewer Projects",
   "CLI & Media Tool": "CLI & Media Tool",
