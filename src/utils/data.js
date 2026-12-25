@@ -20,6 +20,7 @@ import PROJECT_IMG_2 from '../assets/images/project-2.png'
 import PROJECT_IMG_3 from '../assets/images/project-3.png'
 import PROJECT_IMG_10 from '../assets/images/project-10.png'
 import PROJECT_IMG_11 from '../assets/images/project-11.png'
+import PROJECT_IMG_12 from '../assets/images/project-12.png'
 
 export const SKILLS_CATEGORY = [
   {
@@ -317,6 +318,20 @@ export const PROJECTS = [
     category: "Desktop App",
     status: "completed",
     lastCommitDate: "2026-12-20",
+  },
+  {
+    id: 12,
+    title: "project title 12",
+    description: "project description 12",
+    image: PROJECT_IMG_12,
+    tags: ["React", "Three.js", "GSAP", "Vite", "JavaScript"],
+    liveUrl: "https://imanlangaran.github.io/plumping-spa-3d/",
+    githubUrl: "https://github.com/imanlangaran/plumping-spa-3d",
+    type: "public",
+    featured: true,
+    category: "Frontend",
+    status: "completed",
+    lastCommitDate: "2026-12-25",
   }
 ]
 
