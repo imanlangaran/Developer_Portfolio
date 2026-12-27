@@ -188,7 +188,7 @@ export default function ProjectDetail() {
     const pageTitle = `${projectTitle} | Iman Langaran Portfolio`;
     const pageDescription = `${projectDescription}. Built with ${project.tags?.join(", ")}. View the source code on GitHub and live demo.`;
 
-    // TODO: get this url from config files
+    // Keep staging canonical URLs pointed at the public portfolio.
     const projectUrl = `https://imanlangaran.github.io/Developer_Portfolio/project/${id}`;
 
     // Snapshot the current values first so the cleanup below can put the site

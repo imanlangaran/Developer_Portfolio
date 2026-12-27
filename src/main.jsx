@@ -13,8 +13,7 @@ import { LangProvider } from "./context/LangContext.jsx";
 import AnimatedRoutes from "./AnimatedRoutes.jsx";
 
 createRoot(document.getElementById("root")).render(
-  // TODO: get basename from vite.config.js
-  <BrowserRouter basename="/Developer_Portfolio">
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <ThemeProvider>
       <LangProvider>
         <StrictMode>

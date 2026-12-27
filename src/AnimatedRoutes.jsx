@@ -10,11 +10,12 @@ function RedirectHandler() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const redirect = sessionStorage.redirect;
+    const key = import.meta.env.BASE_URL + "redirect";
+    const redirect = sessionStorage.getItem(key);
 
     if (redirect) {
-      sessionStorage.removeItem("redirect");
-      navigate(redirect);
+      sessionStorage.removeItem(key);
+      navigate(redirect, { replace: true });
     }
   }, [navigate]);
 
