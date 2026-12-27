@@ -14,28 +14,25 @@ import {
   useProjectDates,
 } from "../../hooks/useProjectDates";
 import { formatNumber } from "../../utils/formatRelativeTime";
-import ProjectCard from "../ProjectCard";
+import { DEFAULT_ASPECT_RATIO, PortfolioGrid } from "../PortfolioGrid";
 import { useTranslation } from "react-i18next";
 import { useLang } from "../../context/LangContext";
 
 const INITIAL_VISIBLE_COUNT = 4;
 
-const ProjectsSection = () => {
+const ProjectsSection = ({ aspectRatio = DEFAULT_ASPECT_RATIO }) => {
   const { isDarkMode } = useTheme();
   const sectionRef = useRef(null);
   const extraContainerRef = useRef(null);
   const anchorTimerRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-  const { t, i18n } = useTranslation('projects');
+  const { t, i18n } = useTranslation("projects");
   const { lang } = useLang();
   const [showAll, setShowAll] = useState(false);
-  const {
-    dates: commitDates,
-    isLoading: isLoadingDates,
-  } = useProjectDates();
+  const { dates: commitDates, isLoading: isLoadingDates } = useProjectDates();
 
   // Curate for non-technical visitors: projects with real screenshots first,
-  // then featured projects, then newest → oldest by last commit date.
+  // then featured projects, then newest -> oldest by last commit date.
   const sortedProjects = useMemo(
     () =>
       [...PROJECTS].sort((a, b) => {
@@ -89,7 +86,10 @@ const ProjectsSection = () => {
         const rect = sectionEl.getBoundingClientRect();
         const sectionTop = rect.top + window.scrollY;
         const collapsedBottom = rect.bottom + window.scrollY - extraHeight;
-        const targetY = Math.max(sectionTop, collapsedBottom - window.innerHeight);
+        const targetY = Math.max(
+          sectionTop,
+          collapsedBottom - window.innerHeight
+        );
         window.scrollTo({ top: targetY, behavior: "smooth" });
       }
     } else {
@@ -110,8 +110,7 @@ const ProjectsSection = () => {
           id="work"
           className={`py-24 px-6 ${
             isDarkMode ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
-          } 
-        relative overflow-hidden `}
+          } relative overflow-hidden`}
           key={lang}
           initial={{ opacity: 0, x: 0 }}
           animate={{ opacity: 1, x: 0 }}
@@ -169,25 +168,17 @@ const ProjectsSection = () => {
                   isDarkMode ? "text-gray-400" : "text-gray-600"
                 } max-w-2xl mx-auto font-light`}
               >
-                {/* A collection of projects that showcase my experiense in building modern web application and solving complex problems. */}
                 {t("project subtitle")}
               </motion.p>
             </motion.div>
 
             <div id="projects-grid">
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-                {initialProjects.map((project, index) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    commitDate={resolveProjectDate(project, commitDates)}
-                    isLoadingCommitDate={isLoadingDates}
-                    isDarkMode={isDarkMode}
-                    isBigger={index % 4 === 0 || index % 4 === 3}
-                    staggerIndex={index % 2}
-                  />
-                ))}
-              </div>
+              <PortfolioGrid
+                projects={initialProjects}
+                aspectRatio={aspectRatio}
+                commitDates={commitDates}
+                isLoadingDates={isLoadingDates}
+              />
 
               {hasMoreProjects && (
                 <div
@@ -200,24 +191,14 @@ const ProjectsSection = () => {
                   }`}
                 >
                   <div className="overflow-hidden -mx-2 px-2">
-                    <div className="grid grid-cols-1 md:grid-cols-5 gap-6 pt-6 pb-3">
-                      {extraProjects.map((project, index) => {
-                        const globalIndex = index + INITIAL_VISIBLE_COUNT;
-                        return (
-                          <ProjectCard
-                            key={project.id}
-                            project={project}
-                            commitDate={resolveProjectDate(project, commitDates)}
-                            isLoadingCommitDate={isLoadingDates}
-                            isDarkMode={isDarkMode}
-                            isBigger={
-                              globalIndex % 4 === 0 || globalIndex % 4 === 3
-                            }
-                            staggerIndex={index % 2}
-                            animateState={showAll ? "visible" : "hidden"}
-                          />
-                        );
-                      })}
+                    <div className="pt-6 pb-3">
+                      <PortfolioGrid
+                        projects={extraProjects}
+                        aspectRatio={aspectRatio}
+                        commitDates={commitDates}
+                        isLoadingDates={isLoadingDates}
+                        animateState={showAll ? "visible" : "hidden"}
+                      />
                     </div>
                   </div>
                 </div>
